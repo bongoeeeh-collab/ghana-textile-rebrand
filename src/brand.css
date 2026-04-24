@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* 
+     Official Brand Color Palette - Ghana Textile Printing (GTP)
+     Extracted from Brand Guidelines
+  */
+  --brand-primary: #002366;    /* GTP Navy Blue - Heritage & Excellence */
+  --brand-secondary: #FFCC00;  /* GTP Gold - Wealth & Vibrancy */
+  --brand-accent: #ED1C24;     /* GTP Red - Energy & Passion */
+  --brand-neutral: #FAF9F6;    /* GTP Cream - Traditional Base */
+  --brand-dark: #00153D;       /* Deeper Navy for high contrast */
+  --brand-muted: #E2E8F0;      /* Muted for subtle elements */
+
+  /* Global Theme Mapping - Dominant Palette */
+  --background: var(--brand-neutral);
+  --foreground: var(--brand-primary);
+  
+  --card: #FFFFFF;
+  --card-foreground: var(--brand-primary);
+  
+  --popover: #FFFFFF;
+  --popover-foreground: var(--brand-primary);
+  
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--brand-neutral);
+  
+  --secondary: var(--brand-secondary);
+  --secondary-foreground: var(--brand-primary);
+  
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  
+  --accent: var(--brand-accent);
+  --accent-foreground: #FFFFFF;
+  
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: var(--brand-secondary);
+  
+  --radius: 0.375rem;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+.dark {
+  --background: #00153D;
+  --foreground: var(--brand-neutral);
+  --card: #001E57;
+  --card-foreground: var(--brand-neutral);
+  --popover: #001E57;
+  --popover-foreground: var(--brand-neutral);
+  --primary: var(--brand-secondary);
+  --primary-foreground: #00153D;
+  --secondary: var(--brand-primary);
+  --secondary-foreground: var(--brand-neutral);
+  --muted: #002366;
+  --muted-foreground: #94A3B8;
+  --accent: var(--brand-accent);
+  --accent-foreground: #FFFFFF;
+  --border: #002366;
+  --input: #002366;
+  --ring: var(--brand-secondary);
+}
+
+@theme inline {
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  
+  /* Core Semantic Colors */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  
+  /* Specific Brand Custom Properties */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-neutral: var(--brand-neutral);
+  --color-brand-dark: var(--brand-dark);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-bold text-primary;
+  }
+  
+  /* Global Link Styling */
+  a {
+    @apply transition-colors duration-200;
+  }
+  
+  /* Selection colors */
+  ::selection {
+    @apply bg-brand-secondary/30 text-brand-primary;
+  }
+}
+
+/* Custom Utilities for the Redesign */
+
+.kente-pattern {
+  background-image: 
+    linear-gradient(90deg, var(--brand-primary) 2px, transparent 2px),
+    linear-gradient(0deg, var(--brand-primary) 2px, transparent 2px),
+    linear-gradient(90deg, var(--brand-secondary) 1px, transparent 1px),
+    linear-gradient(0deg, var(--brand-secondary) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px, 10px 10px, 10px 10px;
+  opacity: 0.05;
+}
+
+.kente-border {
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--brand-primary),
+    var(--brand-primary) 33.33%,
+    var(--brand-secondary) 33.33%,
+    var(--brand-secondary) 66.66%,
+    var(--brand-accent) 66.66%,
+    var(--brand-accent) 100%
+  );
+  background-size: 150px 100%;
+}
+
+.glass-nav {
+  @apply bg-background/80 backdrop-blur-md border-b border-primary/5 shadow-sm;
+}
+
+.text-gold {
+  @apply text-brand-secondary;
+}
+
+.bg-navy {
+  @apply bg-brand-primary text-brand-neutral;
+}
+
+.bg-cream {
+  @apply bg-brand-neutral;
+}
+
+.hover-brand {
+  @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-lg;
+}
